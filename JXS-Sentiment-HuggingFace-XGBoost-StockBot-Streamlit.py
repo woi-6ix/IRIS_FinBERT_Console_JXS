@@ -237,6 +237,7 @@ def build_forecast(df: pd.DataFrame, sentiment_full: pd.DataFrame, forecast_days
     X = merged_data.drop("Returns", axis=1)
     y = merged_data["Returns"]
 
+    # Preserve chronological order for holdout evaluation instead of randomly shuffling observations.
     split = int(0.8 * len(X))
     if split <= 0 or split >= len(X):
         st.warning("Insufficient train/test data for forecasting.")
