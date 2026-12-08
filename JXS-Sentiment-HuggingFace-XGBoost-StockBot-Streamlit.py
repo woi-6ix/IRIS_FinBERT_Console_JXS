@@ -187,6 +187,7 @@ def make_sentiment_dataframe(feed, keyword: str, trading_dates: pd.DatetimeIndex
                 st.sidebar.error(f"Article error: {e}")
 
     if sentiment_data:
+        # Average article scores within each trading day so article count does not directly scale the feature.
         sentiment_df = (
             pd.DataFrame(sentiment_data)
             .groupby("Date", as_index=True)["Score"]
