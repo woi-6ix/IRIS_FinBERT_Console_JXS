@@ -195,6 +195,7 @@ def make_sentiment_dataframe(feed, keyword: str, trading_dates: pd.DatetimeIndex
             .to_frame()
         )
         sentiment_full = pd.DataFrame(index=trading_dates)
+        # Missing news days receive zero rather than removing corresponding market observations.
         sentiment_full = sentiment_full.join(sentiment_df).fillna(0.0)
     else:
         sentiment_full = pd.DataFrame(index=trading_dates, data={"Score": 0.0})
