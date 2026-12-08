@@ -224,6 +224,7 @@ def build_forecast(df: pd.DataFrame, sentiment_full: pd.DataFrame, forecast_days
         }
     ).dropna()
 
+    # Lagged predictors use prior rows; the unlagged sentiment column remains a predictor.
     for i in range(1, lookback + 1):
         merged_data[f"Returns_lag{i}"] = merged_data["Returns"].shift(i)
         merged_data[f"Sentiment_lag{i}"] = merged_data["Sentiment"].shift(i)
