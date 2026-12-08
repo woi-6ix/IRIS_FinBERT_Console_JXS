@@ -127,6 +127,7 @@ def align_to_trading_day(pub_date: str, trading_dates: pd.DatetimeIndex):
     else:
         parsed_date = parsed_date.astimezone(pytz.utc)
 
+    # Alignment uses the UTC calendar date, not the exchange session's closing time.
     article_day = pd.Timestamp(parsed_date.date())
     matching_dates = trading_dates[trading_dates >= article_day]
     if len(matching_dates) == 0:
