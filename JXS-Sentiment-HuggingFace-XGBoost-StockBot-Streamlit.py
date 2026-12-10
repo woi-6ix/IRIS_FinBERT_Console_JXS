@@ -273,6 +273,7 @@ def build_forecast(df: pd.DataFrame, sentiment_full: pd.DataFrame, forecast_days
             row[f"Returns_lag{i}"] = history_returns[-i]
             row[f"Sentiment_lag{i}"] = history_sentiment[-i]
 
+        # Use the training feature order explicitly when constructing the prediction row.
         row_df = pd.DataFrame([row], columns=X.columns)
         pred = float(model.predict(row_df)[0]) * decay_factor
         forecasts.append(pred)
