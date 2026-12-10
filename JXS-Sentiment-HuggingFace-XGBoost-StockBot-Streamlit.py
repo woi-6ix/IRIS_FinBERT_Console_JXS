@@ -283,6 +283,7 @@ def build_forecast(df: pd.DataFrame, sentiment_full: pd.DataFrame, forecast_days
         history_sentiment.append(row["Sentiment"])
         decay_factor *= 0.95
 
+    # The estimate columns use fixed multipliers, not calibrated prediction intervals.
     forecast_df = pd.DataFrame(
         {
             "Date": forecast_dates,
