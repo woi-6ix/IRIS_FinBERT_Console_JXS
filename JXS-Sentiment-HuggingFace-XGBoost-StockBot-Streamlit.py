@@ -278,6 +278,7 @@ def build_forecast(df: pd.DataFrame, sentiment_full: pd.DataFrame, forecast_days
         pred = float(model.predict(row_df)[0]) * decay_factor
         forecasts.append(pred)
 
+        # Feed predicted returns back into subsequent lag windows for recursive forecasting.
         history_returns.append(pred)
         history_sentiment.append(row["Sentiment"])
         decay_factor *= 0.95
