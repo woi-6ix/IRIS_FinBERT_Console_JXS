@@ -319,6 +319,7 @@ def build_forecast(df: pd.DataFrame, sentiment_full: pd.DataFrame, forecast_days
     )
 
     st.write("### Model Performance Metrics")
+    # Error metrics use percentage-point units because the target is daily return in percent.
     mae = mean_absolute_error(y_test, test_pred)
     rmse = np.sqrt(mean_squared_error(y_test, test_pred))
 
