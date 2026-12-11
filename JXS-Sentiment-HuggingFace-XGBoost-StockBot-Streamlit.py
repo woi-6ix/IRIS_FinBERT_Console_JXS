@@ -117,6 +117,7 @@ def sentiment_score(text: str, pipe) -> tuple[str, float]:
     # Preserve classifier confidence magnitude; only negative labels invert the sign.
     if label.lower() == "negative":
         score *= -1
+    # Neutral predictions retain their positive confidence here; only empty input returns zero.
     return label, score
 
 
