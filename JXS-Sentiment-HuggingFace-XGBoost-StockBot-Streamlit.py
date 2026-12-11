@@ -174,6 +174,7 @@ def make_sentiment_dataframe(feed, keyword: str, trading_dates: pd.DatetimeIndex
                 continue
 
             next_trading_day = align_to_trading_day(entry.get("published"), trading_dates)
+            # Skip articles that cannot be mapped to an available market observation.
             if next_trading_day is None:
                 continue
 
