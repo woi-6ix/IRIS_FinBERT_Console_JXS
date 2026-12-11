@@ -161,6 +161,7 @@ def style_with_colors(df: pd.DataFrame, format_dict: dict, subset=None):
 
 def make_sentiment_dataframe(feed, keyword: str, trading_dates: pd.DatetimeIndex, pipe, debug_mode=False):
     sentiment_data = []
+    # An empty keyword disables article filtering; otherwise title or summary must match.
     keyword_clean = keyword.strip().lower()
 
     if not getattr(feed, "entries", None):
