@@ -93,6 +93,7 @@ def normalize_yfinance_frame(raw_df: pd.DataFrame, ticker: str) -> pd.DataFrame:
             df.columns = ["_".join(str(part) for part in col if str(part)) for col in df.columns]
 
     df.columns = [str(col).strip() for col in df.columns]
+    # Strip timezone metadata without shifting clock values; downstream joins use naive dates.
     df.index = pd.to_datetime(df.index).tz_localize(None)
     df = df.sort_index()
     return df
