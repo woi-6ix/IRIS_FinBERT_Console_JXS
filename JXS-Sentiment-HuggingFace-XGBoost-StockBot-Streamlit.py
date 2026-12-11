@@ -89,6 +89,7 @@ def normalize_yfinance_frame(raw_df: pd.DataFrame, ticker: str) -> pd.DataFrame:
         elif len(df.columns.get_level_values(1).unique()) == 1:
             df.columns = df.columns.droplevel(1)
         else:
+            # Preserve both column components when neither level can be safely dropped.
             df.columns = ["_".join(str(part) for part in col if str(part)) for col in df.columns]
 
     df.columns = [str(col).strip() for col in df.columns]
