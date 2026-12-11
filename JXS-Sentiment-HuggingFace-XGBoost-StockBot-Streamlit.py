@@ -136,6 +136,7 @@ def align_to_trading_day(pub_date: str, trading_dates: pd.DatetimeIndex):
     matching_dates = trading_dates[trading_dates >= article_day]
     if len(matching_dates) == 0:
         return None
+    # The caller supplies sorted trading dates, so the first match is the earliest eligible session.
     return matching_dates[0]
 
 
