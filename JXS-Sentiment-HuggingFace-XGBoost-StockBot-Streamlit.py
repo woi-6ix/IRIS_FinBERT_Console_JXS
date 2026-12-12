@@ -291,6 +291,7 @@ def build_forecast(df: pd.DataFrame, sentiment_full: pd.DataFrame, forecast_days
         # Feed predicted returns back into subsequent lag windows for recursive forecasting.
         history_returns.append(pred)
         history_sentiment.append(row["Sentiment"])
+        # Progressively attenuate both the assumed sentiment and predicted return at longer horizons.
         decay_factor *= 0.95
 
     # The estimate columns use fixed multipliers, not calibrated prediction intervals.
