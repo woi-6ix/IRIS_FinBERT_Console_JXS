@@ -214,6 +214,7 @@ def make_sentiment_dataframe(feed, keyword: str, trading_dates: pd.DatetimeIndex
 def add_technical_features(df: pd.DataFrame) -> pd.DataFrame:
     df = df.copy()
     df["Daily Return %"] = df["Close"].pct_change() * 100
+    # Rolling averages require a full window of observations before producing values.
     df["Close_MA_20"] = df["Close"].rolling(window=20).mean()
     df["Close_MA_50"] = df["Close"].rolling(window=50).mean()
     df["Close_MA_100"] = df["Close"].rolling(window=100).mean()
