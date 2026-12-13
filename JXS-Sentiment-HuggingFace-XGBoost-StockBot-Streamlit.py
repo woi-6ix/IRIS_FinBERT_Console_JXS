@@ -267,6 +267,7 @@ def build_forecast(df: pd.DataFrame, sentiment_full: pd.DataFrame, forecast_days
 
     test_pred = model.predict(X_test)
 
+    # The forecast reuses the training-split model; holdout observations do not trigger a refit.
     last_date = df.index[-1]
     # Business-day offsets exclude weekends but do not model exchange holidays.
     forecast_dates = [last_date + BDay(i) for i in range(1, forecast_days + 1)]
