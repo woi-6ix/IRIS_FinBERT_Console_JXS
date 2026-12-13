@@ -238,6 +238,7 @@ def build_forecast(df: pd.DataFrame, sentiment_full: pd.DataFrame, forecast_days
         merged_data[f"Returns_lag{i}"] = merged_data["Returns"].shift(i)
         merged_data[f"Sentiment_lag{i}"] = merged_data["Sentiment"].shift(i)
 
+    # Discard rows without a complete lag history before checking the usable sample size.
     merged_data = merged_data.dropna()
     if len(merged_data) < 50:
         st.warning("Insufficient usable data for forecasting after lag creation. Try a ticker with more trading history.")
