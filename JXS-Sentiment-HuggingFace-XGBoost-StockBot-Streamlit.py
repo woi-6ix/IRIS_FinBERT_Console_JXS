@@ -297,6 +297,7 @@ def build_forecast(df: pd.DataFrame, sentiment_full: pd.DataFrame, forecast_days
         decay_factor *= 0.95
 
     # The estimate columns use fixed multipliers, not calibrated prediction intervals.
+    # For negative returns, the fixed multipliers reverse the numerical low/high ordering.
     forecast_df = pd.DataFrame(
         {
             "Date": forecast_dates,
