@@ -166,6 +166,7 @@ def make_sentiment_dataframe(feed, keyword: str, trading_dates: pd.DatetimeIndex
     keyword_clean = keyword.strip().lower()
 
     if not getattr(feed, "entries", None):
+        # Preserve the market-date index even if the RSS feed contains no articles.
         return pd.DataFrame(index=trading_dates, data={"Score": 0.0}), []
 
     for entry in feed.entries:
