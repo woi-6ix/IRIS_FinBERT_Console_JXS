@@ -247,6 +247,7 @@ def build_forecast(df: pd.DataFrame, sentiment_full: pd.DataFrame, forecast_days
         st.warning("Insufficient usable data for forecasting after lag creation. Try a ticker with more trading history.")
         return
 
+    # Exclude the contemporaneous return target while retaining historical return predictors.
     X = merged_data.drop("Returns", axis=1)
     y = merged_data["Returns"]
 
