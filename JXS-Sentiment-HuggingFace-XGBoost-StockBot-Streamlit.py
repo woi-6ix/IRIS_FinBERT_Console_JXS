@@ -100,6 +100,7 @@ def normalize_yfinance_frame(raw_df: pd.DataFrame, ticker: str) -> pd.DataFrame:
 
 
 def get_entry_text(entry) -> str:
+    # Prefer the feed summary, falling back to the headline when no summary is supplied.
     return (entry.get("summary") or entry.get("title") or "").strip()
 
 
