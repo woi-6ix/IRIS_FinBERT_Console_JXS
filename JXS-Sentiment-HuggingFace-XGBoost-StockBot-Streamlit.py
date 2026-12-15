@@ -215,6 +215,7 @@ def make_sentiment_dataframe(feed, keyword: str, trading_dates: pd.DatetimeIndex
 
 def add_technical_features(df: pd.DataFrame) -> pd.DataFrame:
     df = df.copy()
+    # Express fractional close-to-close returns in percentage points for modeling and display.
     df["Daily Return %"] = df["Close"].pct_change() * 100
     # Rolling averages require a full window of observations before producing values.
     df["Close_MA_20"] = df["Close"].rolling(window=20).mean()
