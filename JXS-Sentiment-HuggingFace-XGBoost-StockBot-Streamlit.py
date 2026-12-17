@@ -315,6 +315,7 @@ def build_forecast(df: pd.DataFrame, sentiment_full: pd.DataFrame, forecast_days
     fig, ax = plt.subplots(figsize=(12, 6))
     ax.plot(y_test.index, y_test, label="Actual Returns")
     ax.plot(y_test.index, test_pred, label="Test Predictions", linestyle="--")
+    # Plot future return estimates on their own business-date index after the holdout series.
     ax.plot(forecast_df.index, forecast_df["Predicted Return %"], label="Forecast", linestyle=":", marker="o")
     ax.set_title(f"{ticker} Return Forecast ({forecast_days}-day Outlook)")
     ax.set_ylabel("Daily Return (%)")
