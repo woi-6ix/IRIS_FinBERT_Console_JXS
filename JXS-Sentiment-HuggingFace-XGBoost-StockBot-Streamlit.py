@@ -354,6 +354,7 @@ def build_forecast(df: pd.DataFrame, sentiment_full: pd.DataFrame, forecast_days
     importance = pd.DataFrame(
         {"Feature": X.columns, "Importance": model.feature_importances_}
     ).sort_values("Importance", ascending=False)
+    # Use feature names as chart labels for the sorted model-reported importance scores.
     st.bar_chart(importance.set_index("Feature"))
 
 
