@@ -262,6 +262,7 @@ def build_forecast(df: pd.DataFrame, sentiment_full: pd.DataFrame, forecast_days
     X_train, X_test = X.iloc[:split], X.iloc[split:]
     y_train, y_test = y.iloc[:split], y.iloc[split:]
 
+    # Fit the regressor only after separating the chronological training and test slices.
     model = xgb.XGBRegressor(
         n_estimators=100,
         learning_rate=0.1,
