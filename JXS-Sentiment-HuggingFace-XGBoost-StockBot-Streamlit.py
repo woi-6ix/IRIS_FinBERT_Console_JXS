@@ -509,6 +509,7 @@ else:
             "Return_MA_50": "{:.2f}%",
             "Return_MA_100": "{:.2f}%",
         }
+        # Only apply display formatters to columns actually returned by the data provider.
         format_dict = {col: fmt for col, fmt in format_dict.items() if col in df.columns}
 
         with st.expander("Complete Historical Data", expanded=False):
