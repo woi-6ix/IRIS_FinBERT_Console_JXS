@@ -426,6 +426,7 @@ articles_from_stock_section = []
 st.write("## Complete Stock Data Analysis")
 now_utc = datetime.now(pytz.utc)
 start_date = datetime(1997, 1, 1)
+# Request through the following calendar day to accommodate the exclusive download end date.
 end_date = (now_utc + pd.DateOffset(days=1)).to_pydatetime().replace(tzinfo=None)
 
 try:
