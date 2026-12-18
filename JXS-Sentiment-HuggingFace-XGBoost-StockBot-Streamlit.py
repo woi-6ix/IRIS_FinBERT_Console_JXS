@@ -193,6 +193,7 @@ def make_sentiment_dataframe(feed, keyword: str, trading_dates: pd.DatetimeIndex
                     "Published": entry.get("published", "N/A"),
                 }
             )
+        # An individual malformed article must not prevent the remaining feed from being analyzed.
         except Exception as e:
             if debug_mode:
                 st.sidebar.error(f"Article error: {e}")
