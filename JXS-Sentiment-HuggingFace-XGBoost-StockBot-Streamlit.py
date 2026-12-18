@@ -95,6 +95,7 @@ def normalize_yfinance_frame(raw_df: pd.DataFrame, ticker: str) -> pd.DataFrame:
     df.columns = [str(col).strip() for col in df.columns]
     # Strip timezone metadata without shifting clock values; downstream joins use naive dates.
     df.index = pd.to_datetime(df.index).tz_localize(None)
+    # Chronological ordering supports rolling indicators and the earliest eligible news-date match.
     df = df.sort_index()
     return df
 
