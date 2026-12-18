@@ -399,6 +399,7 @@ with st.sidebar.form("analysis_form"):
     debug_mode = st.checkbox("Show Debugging Info")
     run_button = st.form_submit_button("Run IRIS Scan")
 
+# Defer model loading and data retrieval until the sidebar form is submitted.
 if not run_button:
     st.info(
         """**IRIS**, named after the Greek messenger goddess and the colors of the rainbow, is a stock analysis dashboard that delivers real-time news sentiment insights through Hugging Face's FinBERT NLP, combining market data, technical indicators, and XGBoost forecasting to help users interpret potential stock trends.
