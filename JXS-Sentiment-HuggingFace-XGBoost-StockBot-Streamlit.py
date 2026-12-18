@@ -279,6 +279,7 @@ def build_forecast(df: pd.DataFrame, sentiment_full: pd.DataFrame, forecast_days
     # Business-day offsets exclude weekends but do not model exchange holidays.
     forecast_dates = [last_date + BDay(i) for i in range(1, forecast_days + 1)]
 
+    # Seed the first future lag vector with the most recent usable realized returns.
     history_returns = merged_data["Returns"].iloc[-lookback:].tolist()
     # Seed recursive forecasting with observed sentiment from the latest usable feature rows.
     history_sentiment = merged_data["Sentiment"].iloc[-lookback:].tolist()
