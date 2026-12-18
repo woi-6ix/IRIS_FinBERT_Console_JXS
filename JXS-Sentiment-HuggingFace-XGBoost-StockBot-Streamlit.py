@@ -450,6 +450,7 @@ else:
     else:
         stock_data_available = True
         df = add_technical_features(df)
+        # Build a sorted, deduplicated session index for article alignment.
         trading_dates = pd.DatetimeIndex(df.index).sort_values().unique()
 
         feed = fetch_yahoo_rss(ticker)
