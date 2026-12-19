@@ -633,6 +633,7 @@ else:
         recent_volatility = float(df["Daily Return %"].tail(5).std())
         ma_50 = float(df["Close_MA_50"].iloc[-1]) if not pd.isna(df["Close_MA_50"].iloc[-1]) else np.nan
 
+        # This displayed range is descriptive of five recent closes, not a fitted support/resistance model.
         support_resistance = f"${min_close:.2f}-${max_close:.2f}" if min_close != max_close else "N/A"
         position_signal = "long" if not pd.isna(ma_50) and last_close > ma_50 else "short/watchlist"
 
