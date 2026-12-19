@@ -442,6 +442,7 @@ if df.empty:
         "Try again later, try a different ticker, or clear the Streamlit cache/redeploy."
     )
 else:
+    # Technical features depend on Close even when optional market columns are missing.
     required_columns = {"Close"}
     missing_columns = required_columns - set(df.columns)
     if missing_columns:
