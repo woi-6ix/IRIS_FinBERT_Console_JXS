@@ -566,6 +566,7 @@ try:
         sentiment_scores = []
         keyword_clean = keyword.lower()
 
+        # The standalone news view includes matching articles without requiring a trading-date mapping.
         for entry in feed.entries:
             text = get_entry_text(entry)
             title = get_entry_title(entry)
