@@ -354,6 +354,7 @@ def build_forecast(df: pd.DataFrame, sentiment_full: pd.DataFrame, forecast_days
     with metrics_col2:
         st.metric("Root Mean Squared Error (RMSE)", f"{rmse:.2f}%")
 
+    # Model feature importance describes fitted predictor use, not causal market influence.
     st.write("#### Feature Importance")
     importance = pd.DataFrame(
         {"Feature": X.columns, "Importance": model.feature_importances_}
