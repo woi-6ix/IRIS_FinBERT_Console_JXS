@@ -42,6 +42,7 @@ def load_finbert_pipeline():
     return pipeline(task="text-classification", model="ProsusAI/finbert")
 
 
+# Price downloads are cached for one hour per argument set to limit repeated requests.
 @st.cache_data(ttl=60 * 60, show_spinner=False)
 def fetch_stock_data(ticker: str, start_date, end_date) -> pd.DataFrame:
     """Download stock data and normalize yfinance output."""
