@@ -57,6 +57,7 @@ def fetch_stock_data(ticker: str, start_date, end_date) -> pd.DataFrame:
     return normalize_yfinance_frame(raw_df, ticker)
 
 
+# News uses a shorter cache lifetime than historical market data.
 @st.cache_data(ttl=15 * 60, show_spinner=False)
 def fetch_yahoo_rss(ticker: str):
     rss_url = f"https://feeds.finance.yahoo.com/rss/2.0/headline?s={ticker}&region=US&lang=en-US"
