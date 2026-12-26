@@ -36,6 +36,7 @@ st.set_page_config(page_title="JXS StockBot", layout="wide")
 # -----------------------------
 # Cached resources / data
 # -----------------------------
+# Cache the model pipeline as a reusable resource instead of loading it on each scan.
 @st.cache_resource(show_spinner="Loading FinBERT model...")
 def load_finbert_pipeline():
     return pipeline(task="text-classification", model="ProsusAI/finbert")
