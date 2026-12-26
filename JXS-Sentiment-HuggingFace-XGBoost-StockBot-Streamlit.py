@@ -634,6 +634,7 @@ else:
         last_close = float(df["Close"].iloc[-1])
         min_close = float(df["Close"].tail(5).min())
         max_close = float(df["Close"].tail(5).max())
+        # This statistic is a recent daily-return standard deviation, not annualized volatility.
         recent_volatility = float(df["Daily Return %"].tail(5).std())
         ma_50 = float(df["Close_MA_50"].iloc[-1]) if not pd.isna(df["Close_MA_50"].iloc[-1]) else np.nan
 
