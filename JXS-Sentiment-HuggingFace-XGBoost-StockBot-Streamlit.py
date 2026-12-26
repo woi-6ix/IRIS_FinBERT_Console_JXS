@@ -482,6 +482,7 @@ else:
 
         with st.expander("Combined Sentiment & Returns Analysis", expanded=False):
             st.write("### Combined Sentiment & Returns Analysis")
+            # Align sentiment against the exact price index before displaying paired observations.
             combined_df = pd.DataFrame(
                 {
                     "Sentiment Score": sentiment_full["Score"].reindex(df.index).fillna(0.0),
