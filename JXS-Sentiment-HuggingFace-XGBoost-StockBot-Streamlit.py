@@ -72,6 +72,7 @@ def normalize_yfinance_frame(raw_df: pd.DataFrame, ticker: str) -> pd.DataFrame:
     if raw_df is None or raw_df.empty:
         return pd.DataFrame()
 
+    # Normalize a separate frame to avoid changing the downloaded input in place.
     df = raw_df.copy()
 
     if isinstance(df.columns, pd.MultiIndex):
