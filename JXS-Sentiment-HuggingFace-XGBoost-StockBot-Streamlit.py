@@ -133,6 +133,7 @@ def align_to_trading_day(pub_date: str, trading_dates: pd.DatetimeIndex):
         return None
 
     parsed_date = parser.parse(pub_date)
+    # Treat a publication timestamp without timezone information as UTC by convention.
     if parsed_date.tzinfo is None:
         parsed_date = parsed_date.replace(tzinfo=pytz.utc)
     else:
