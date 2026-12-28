@@ -278,6 +278,7 @@ def build_forecast(df: pd.DataFrame, sentiment_full: pd.DataFrame, forecast_days
     )
     model.fit(X_train, y_train)
 
+    # Keep predictions in holdout row order so the error metrics pair each prediction with its target.
     test_pred = model.predict(X_test)
 
     # The forecast reuses the training-split model; holdout observations do not trigger a refit.
