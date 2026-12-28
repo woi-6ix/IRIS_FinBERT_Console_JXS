@@ -142,6 +142,7 @@ def align_to_trading_day(pub_date: str, trading_dates: pd.DatetimeIndex):
     # Alignment uses the UTC calendar date, not the exchange session's closing time.
     article_day = pd.Timestamp(parsed_date.date())
     matching_dates = trading_dates[trading_dates >= article_day]
+    # Do not assign articles beyond the available price history to an earlier session.
     if len(matching_dates) == 0:
         return None
     # The caller supplies sorted trading dates, so the first match is the earliest eligible session.
