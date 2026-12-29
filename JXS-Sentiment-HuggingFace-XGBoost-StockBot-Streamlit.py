@@ -292,6 +292,7 @@ def build_forecast(df: pd.DataFrame, sentiment_full: pd.DataFrame, forecast_days
     # Seed recursive forecasting with observed sentiment from the latest usable feature rows.
     history_sentiment = merged_data["Sentiment"].iloc[-lookback:].tolist()
     latest_sentiment = float(history_sentiment[-1]) if history_sentiment else 0.0
+    # This fixed attenuation is a forecast heuristic, not an estimated sentiment decay parameter.
     decay_factor = 0.95
     forecasts = []
 
