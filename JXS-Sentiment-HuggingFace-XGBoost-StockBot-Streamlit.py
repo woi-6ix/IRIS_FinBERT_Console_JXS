@@ -117,6 +117,7 @@ def get_entry_title(entry) -> str:
 
 
 def sentiment_score(text: str, pipe) -> tuple[str, float]:
+    # Short-circuit empty text without calling the transformer model.
     if not text:
         return "neutral", 0.0
     # FinBERT/BERT models have token limits, so use truncation to avoid runtime errors.
