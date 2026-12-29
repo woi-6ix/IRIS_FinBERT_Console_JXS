@@ -46,6 +46,7 @@ def load_finbert_pipeline():
 @st.cache_data(ttl=60 * 60, show_spinner=False)
 def fetch_stock_data(ticker: str, start_date, end_date) -> pd.DataFrame:
     """Download stock data and normalize yfinance output."""
+    # Request unadjusted prices so the provider can return Close alongside adjusted-close data.
     raw_df = yf.download(
         ticker,
         start=start_date,
