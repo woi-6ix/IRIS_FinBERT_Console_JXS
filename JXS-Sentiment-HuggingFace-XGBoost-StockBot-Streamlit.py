@@ -413,6 +413,7 @@ with st.sidebar.form("analysis_form"):
     st.header("Input Parameters")
     ticker = st.text_input("Stock Ticker", "^SPX").strip().upper()
     keyword = st.text_input("Company Keyword", "S&P 500").strip()
+    # The selected forecast horizon is expressed in future business days.
     forecast_days = st.slider("Days to Forecast", 1, 50, 7)
     debug_mode = st.checkbox("Show Debugging Info")
     run_button = st.form_submit_button("Run IRIS Scan")
