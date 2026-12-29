@@ -298,6 +298,7 @@ def build_forecast(df: pd.DataFrame, sentiment_full: pd.DataFrame, forecast_days
 
     for _ in range(forecast_days):
         row = {"Sentiment": latest_sentiment * decay_factor}
+        # Lag one selects the latest history item; larger lags step backward through the window.
         for i in range(1, lookback + 1):
             row[f"Returns_lag{i}"] = history_returns[-i]
             row[f"Sentiment_lag{i}"] = history_sentiment[-i]
