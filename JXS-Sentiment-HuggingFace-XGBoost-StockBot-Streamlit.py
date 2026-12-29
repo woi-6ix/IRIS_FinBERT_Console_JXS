@@ -228,6 +228,7 @@ def make_sentiment_dataframe(feed, keyword: str, trading_dates: pd.DatetimeIndex
 
 
 def add_technical_features(df: pd.DataFrame) -> pd.DataFrame:
+    # Copy the input frame so added indicator columns do not mutate the caller's data.
     df = df.copy()
     # Express fractional close-to-close returns in percentage points for modeling and display.
     df["Daily Return %"] = df["Close"].pct_change() * 100
