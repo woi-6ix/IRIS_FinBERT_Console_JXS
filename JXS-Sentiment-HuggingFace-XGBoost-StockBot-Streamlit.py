@@ -159,6 +159,7 @@ def color_value(x):
 
 
 def style_with_colors(df: pd.DataFrame, format_dict: dict, subset=None):
+    # Apply presentation formatting without modifying the numerical values in the source frame.
     styled = df.style.format(format_dict, na_rep="-")
     try:
         return styled.map(color_value, subset=subset)
