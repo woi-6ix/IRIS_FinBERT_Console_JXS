@@ -655,6 +655,7 @@ else:
 
         # This displayed range is descriptive of five recent closes, not a fitted support/resistance model.
         support_resistance = f"${min_close:.2f}-${max_close:.2f}" if min_close != max_close else "N/A"
+        # A missing 50-day average falls into the same watchlist branch as a close at or below the average.
         position_signal = "long" if not pd.isna(ma_50) and last_close > ma_50 else "short/watchlist"
 
         conclusion = f"""
