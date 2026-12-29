@@ -98,6 +98,7 @@ def normalize_yfinance_frame(raw_df: pd.DataFrame, ticker: str) -> pd.DataFrame:
             # Preserve both column components when neither level can be safely dropped.
             df.columns = ["_".join(str(part) for part in col if str(part)) for col in df.columns]
 
+    # Normalize surrounding whitespace in column names before downstream field lookups.
     df.columns = [str(col).strip() for col in df.columns]
     # Strip timezone metadata without shifting clock values; downstream joins use naive dates.
     df.index = pd.to_datetime(df.index).tz_localize(None)
