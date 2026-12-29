@@ -272,6 +272,7 @@ def build_forecast(df: pd.DataFrame, sentiment_full: pd.DataFrame, forecast_days
         st.warning("Insufficient train/test data for forecasting.")
         return
 
+    # Slice predictors and targets at the same index boundary to preserve row alignment.
     X_train, X_test = X.iloc[:split], X.iloc[split:]
     y_train, y_test = y.iloc[:split], y.iloc[split:]
 
