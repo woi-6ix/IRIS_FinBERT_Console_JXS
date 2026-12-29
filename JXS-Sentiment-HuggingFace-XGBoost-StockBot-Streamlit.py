@@ -89,6 +89,7 @@ def normalize_yfinance_frame(raw_df: pd.DataFrame, ticker: str) -> pd.DataFrame:
         elif ticker_upper in level_1:
             original_value = df.columns.get_level_values(1)[level_1.index(ticker_upper)]
             df = df.xs(original_value, axis=1, level=1, drop_level=True)
+        # A singleton column level can be dropped when the requested ticker label is absent.
         elif len(df.columns.get_level_values(0).unique()) == 1:
             df.columns = df.columns.droplevel(0)
         elif len(df.columns.get_level_values(1).unique()) == 1:
