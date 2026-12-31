@@ -628,6 +628,7 @@ try:
                         st.write(article["Full Text"])
 
             st.write("### Aggregate Sentiment Analysis")
+            # Aggregate the signed article-level scores with equal weight, independent of publication date.
             avg_score = sum(sentiment_scores) / len(sentiment_scores) if sentiment_scores else 0.0
             # These counters use signed score values, not the model label; neutral confidence can be positive.
             positive_count = len([s for s in sentiment_scores if s > 0])
