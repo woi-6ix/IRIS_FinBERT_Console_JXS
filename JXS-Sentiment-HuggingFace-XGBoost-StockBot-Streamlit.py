@@ -567,6 +567,7 @@ else:
         st.pyplot(fig2)
 
         st.write("## Sentiment-Driven Return Forecasting")
+        # The initial history gate is separate from the stricter usable-row check after lag creation.
         if len(df) < 80:
             st.warning("Insufficient data for forecasting. Need enough history to create lagged features and a test set.")
         else:
