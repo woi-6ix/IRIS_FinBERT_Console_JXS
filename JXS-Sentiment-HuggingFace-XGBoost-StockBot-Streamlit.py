@@ -271,6 +271,7 @@ def build_forecast(df: pd.DataFrame, sentiment_full: pd.DataFrame, forecast_days
 
     # Preserve chronological order for holdout evaluation instead of randomly shuffling observations.
     split = int(0.8 * len(X))
+    # Guard against an empty training or evaluation partition even after the sample-size check.
     if split <= 0 or split >= len(X):
         st.warning("Insufficient train/test data for forecasting.")
         return
