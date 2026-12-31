@@ -246,6 +246,7 @@ def add_technical_features(df: pd.DataFrame) -> pd.DataFrame:
 def build_forecast(df: pd.DataFrame, sentiment_full: pd.DataFrame, forecast_days: int, ticker: str):
     # The lag window is measured in usable historical rows rather than calendar days.
     lookback = 30
+    # Align daily sentiment to the price index before constructing the modeling table.
     merged_data = pd.DataFrame(
         {
             "Returns": df["Daily Return %"],
