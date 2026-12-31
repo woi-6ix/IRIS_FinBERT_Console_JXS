@@ -613,6 +613,7 @@ try:
 
         if articles:
             st.write(f"### All Analyzed Articles ({len(articles)} total)")
+            # The displayed article number starts at one regardless of the underlying list index.
             for idx, article in enumerate(articles, 1):
                 with st.expander(f"Article {idx}: {article['Title']}"):
                     col1, col2 = st.columns([1, 3])
