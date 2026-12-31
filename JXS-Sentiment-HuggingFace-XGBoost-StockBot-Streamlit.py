@@ -439,6 +439,7 @@ pipe = load_finbert_pipeline()
 # -----------------------------
 # Stock Data Analysis Section
 # -----------------------------
+# Initialize availability before retrieval so later sections can detect a failed price-data load.
 stock_data_available = False
 sentiment_full = pd.DataFrame()
 articles_from_stock_section = []
