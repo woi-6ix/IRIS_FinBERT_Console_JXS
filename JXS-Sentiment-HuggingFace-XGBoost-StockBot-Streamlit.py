@@ -281,6 +281,7 @@ def build_forecast(df: pd.DataFrame, sentiment_full: pd.DataFrame, forecast_days
     y_train, y_test = y.iloc[:split], y.iloc[split:]
 
     # Fit the regressor only after separating the chronological training and test slices.
+    # Use squared-error regression because the target is a continuous daily return.
     model = xgb.XGBRegressor(
         n_estimators=100,
         learning_rate=0.1,
