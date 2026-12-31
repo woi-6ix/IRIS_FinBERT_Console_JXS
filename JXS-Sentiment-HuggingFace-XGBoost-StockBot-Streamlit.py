@@ -464,6 +464,7 @@ if df.empty:
 else:
     # Technical features depend on Close even when optional market columns are missing.
     required_columns = {"Close"}
+    # Set subtraction identifies exactly which required fields the provider did not return.
     missing_columns = required_columns - set(df.columns)
     if missing_columns:
         st.error(f"Stock data was returned, but required columns are missing: {', '.join(sorted(missing_columns))}")
