@@ -194,6 +194,7 @@ def make_sentiment_dataframe(feed, keyword: str, trading_dates: pd.DatetimeIndex
                 continue
 
             label, score = sentiment_score(text, pipe)
+            # Retain the article metadata alongside the mapped session date for diagnostics and display.
             sentiment_data.append(
                 {
                     "Date": next_trading_day,
