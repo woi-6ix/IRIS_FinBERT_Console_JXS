@@ -423,6 +423,7 @@ st.title("IRIS Stock Financial Sentiment Console")
 
 with st.sidebar.form("analysis_form"):
     st.header("Input Parameters")
+    # Normalize ticker casing and whitespace before the scan uses the symbol.
     ticker = st.text_input("Stock Ticker", "^SPX").strip().upper()
     keyword = st.text_input("Company Keyword", "S&P 500").strip()
     # The selected forecast horizon is expressed in future business days.
