@@ -88,6 +88,7 @@ def normalize_yfinance_frame(raw_df: pd.DataFrame, ticker: str) -> pd.DataFrame:
             # Recover the original column label after case-insensitive matching.
             original_value = df.columns.get_level_values(0)[level_0.index(ticker_upper)]
             df = df.xs(original_value, axis=1, level=0, drop_level=True)
+        # If the ticker appears in the second level, select that level rather than assuming field order.
         elif ticker_upper in level_1:
             original_value = df.columns.get_level_values(1)[level_1.index(ticker_upper)]
             df = df.xs(original_value, axis=1, level=1, drop_level=True)
