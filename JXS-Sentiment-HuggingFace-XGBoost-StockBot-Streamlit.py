@@ -440,6 +440,7 @@ Enter a stock ticker in the sidebar at the top-left corner. Click **Run IRIS Sca
     )
     st.stop()
 
+# Stop before loading the model if the submitted ticker is empty.
 if not ticker:
     st.error("Please enter a valid stock ticker.")
     st.stop()
