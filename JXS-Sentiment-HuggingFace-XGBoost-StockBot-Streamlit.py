@@ -61,6 +61,7 @@ def fetch_stock_data(ticker: str, start_date, end_date) -> pd.DataFrame:
 # News uses a shorter cache lifetime than historical market data.
 @st.cache_data(ttl=15 * 60, show_spinner=False)
 def fetch_yahoo_rss(ticker: str):
+    # The RSS query selects US English headlines for the requested symbol.
     rss_url = f"https://feeds.finance.yahoo.com/rss/2.0/headline?s={ticker}&region=US&lang=en-US"
     return feedparser.parse(rss_url)
 
