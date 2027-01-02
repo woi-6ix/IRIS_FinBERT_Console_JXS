@@ -159,6 +159,7 @@ def align_to_trading_day(pub_date: str, trading_dates: pd.DatetimeIndex):
 
 
 def color_value(x):
+    # Apply sign coloring only to numeric scalar values, including NumPy scalars.
     if isinstance(x, (int, float, np.integer, np.floating)):
         if x > 0:
             return "color: green"
