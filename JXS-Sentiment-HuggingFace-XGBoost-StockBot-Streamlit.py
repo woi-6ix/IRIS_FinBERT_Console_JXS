@@ -115,6 +115,7 @@ def get_entry_text(entry) -> str:
     return (entry.get("summary") or entry.get("title") or "").strip()
 
 
+# Provide a fallback title when the feed omits its headline.
 def get_entry_title(entry) -> str:
     return (entry.get("title") or "Untitled").strip()
 
