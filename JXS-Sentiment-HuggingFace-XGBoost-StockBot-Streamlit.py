@@ -71,6 +71,7 @@ def fetch_yahoo_rss(ticker: str):
 # -----------------------------
 def normalize_yfinance_frame(raw_df: pd.DataFrame, ticker: str) -> pd.DataFrame:
     """Flatten yfinance MultiIndex columns so df['Close'] works reliably."""
+    # Return an empty frame early when the provider supplies no usable data.
     if raw_df is None or raw_df.empty:
         return pd.DataFrame()
 
